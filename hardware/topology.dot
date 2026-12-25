@@ -1,0 +1,17 @@
+digraph Hardware {
+ graph [bgcolor="white", pad="0.3", rankdir=LR, fontname="DejaVu Sans",label="VenaSure — conceptual optical and electrical topology (not as-built)",labelloc=t,fontsize=18]
+ node [shape=box,style="rounded,filled",fillcolor="#E7F5F3",color="#267C77",fontname="DejaVu Sans",fontsize=12,margin="0.18,0.12"]
+ edge [color="#506879",fontname="DejaVu Sans",fontsize=10]
+ power [label="Rated LED supply\n(actual wiring to confirm)"]
+ resistor [label="Individual current-limiting\nresistor per LED branch"]
+ leds [label="IR LED banks\nmanual illumination"]
+ phantom [label="Six-tube phantom",fillcolor="#FEF3C7"]
+ camera [label="IMX219 NoIR camera"]
+ pi [label="Raspberry Pi 4B\nOfficial power adapter"]
+ laptop [label="Laptop browser"]
+ power -> resistor -> leds
+ leds -> phantom [label="IR illumination",style=dashed]
+ phantom -> camera [label="reflected IR",style=dashed]
+ camera -> pi [label="CSI"]
+ pi -> laptop [label="JPEG / SSH tunnel"]
+}

@@ -1,0 +1,4 @@
+# Prefer Raspberry Pi OS packages python3-picamera2 and python3-opencv.
+# Picamera2 relies on the Raspberry Pi libcamera integration.
+picamera2
+opencv-python
